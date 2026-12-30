@@ -8,3 +8,17 @@ This a a work in progress. We will be updating it soon with more information and
 ```bash
 pip install confite
 ```
+
+## Adding settings at runtime
+
+`add` accepts string values and updates only the current instance.
+Adding an existing key replaces its local value without changing the
+environment.
+
+```python
+from confite import Confite
+
+config = Confite([])
+config.add("PORT", "8080")
+assert config.as_int("PORT") == 8080
+```

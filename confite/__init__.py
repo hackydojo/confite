@@ -39,6 +39,10 @@ class Confite(object):
                 f"errors: \n {self.__format_errors()}"
             )
 
+    def add(self, key: str, value: str) -> None:
+        """Add or replace a setting for this instance only."""
+        self.config_map[key] = value
+
     # -----------------------------------------------------
     # HAS VALUE
     # -----------------------------------------------------
@@ -60,7 +64,7 @@ class Confite(object):
             for item in env_list_value:
                 values.append(int(item))
             return values
-        raise ValueError(f"The value of { key } is not a valid list")
+        raise ValueError(f"The value of {key} is not a valid list")
 
     def as_list_of_str(self, key: str) -> list[str]:
         values: list = []
@@ -69,7 +73,7 @@ class Confite(object):
             for item in env_list_value:
                 values.append(str(item))
             return values
-        raise ValueError(f"The value of { key } is not a valid list")
+        raise ValueError(f"The value of {key} is not a valid list")
 
     # -----------------------------------------------------
     # AS INT
